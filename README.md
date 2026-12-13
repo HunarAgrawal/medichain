@@ -19,7 +19,7 @@ verify.**
 
 [Try it](#try-it) · [How it works](#how-it-works) · [Security model](#security-model) · [Demo guide](docs/demo-guide.md)
 
-<img src="docs/images/reporting.webp" width="100%" alt="A radiologist reporting an urgent chest X-ray in Medichain: the patient and order details, the scan beside the AI's attention heatmap, the AI pre-read and the report form" />
+<img src="docs/images/reporting.webp" width="100%" alt="A radiologist reporting a STAT chest X-ray in Medichain: the patient and order details, the scan beside the AI's attention heatmap, the AI pre-read and the report form" />
 
 </div>
 
@@ -83,6 +83,16 @@ laboratory, an imaging centre and a partner clinic reported remotely.
 <table>
   <tr>
     <td width="50%" valign="top">
+      <img src="docs/images/new-study.webp" alt="Technician's new-study form: patient with UHID, imaging or laboratory, study type, priority, site, referring doctor, clinical indication and scan" />
+      <br /><sub><b>Front desk.</b> Register, choose a scan or a lab test and send it for reporting.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/images/lab-reporting.webp" alt="Pathologist reporting a STAT blood count: a critical haemoglobin alert, results flagged against reference intervals, and the report form with the critical-finding box ticked" />
+      <br /><sub><b>Laboratory.</b> Results flag themselves; critical values are called out before signing.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <img src="docs/images/worklist.webp" alt="Radiologist worklist: STAT and urgent studies first, live waiting times against targets, patient, site, referring doctor and AI suggestion" />
       <br /><sub><b>Worklist.</b> STAT first, waiting times against targets, across every site.</sub>
     </td>
@@ -93,12 +103,12 @@ laboratory, an imaging centre and a partner clinic reported remotely.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/images/new-study.webp" alt="Technician's new-study form: patient with UHID, modality, priority, site, referring doctor, clinical indication and scan" />
-      <br /><sub><b>Front desk.</b> Register, describe the study and send it for reporting.</sub>
+      <img src="docs/images/dashboard.webp" alt="Operations dashboard: studies per day by department, turnaround against target by priority, AI agreement, critical findings, load per site and reporting doctor, and service health" />
+      <br /><sub><b>Operations.</b> Turnaround, AI agreement and workload, with no patient data.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/dashboard.webp" alt="Operations dashboard: studies per day by modality, turnaround against target by priority, AI agreement, critical findings, and load per site and radiologist" />
-      <br /><sub><b>Operations.</b> Turnaround, AI agreement and workload, with no patient data.</sub>
+      <img src="docs/images/patient-record.webp" alt="A patient's record of a signed MRI report: impression and findings, the scan beside the AI heatmap, the AI pre-read, the signed PDF with its fingerprint, and the record history" />
+      <br /><sub><b>Patient.</b> The signed report, the images and who did what, in the patient's portal.</sub>
     </td>
   </tr>
 </table>
