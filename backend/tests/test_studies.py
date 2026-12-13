@@ -269,10 +269,9 @@ def test_views_are_recorded_in_the_patients_activity(env: Env) -> None:
     env.client.get(f"/api/v1/studies/{study['id']}/files/report")
 
     env.login(patient)
-    actions = [
-        e["action"] for e in env.client.get(f"/api/v1/studies/{study['id']}/activity").json()
-    ]
-    assert actions[:3] == ["file_viewed", "study_published", "study_created"]
+    history = env.client.get(f"/api/v1/studies/{study['id']}/activity").json()
+    assert [e["action"] for e in history][:3] == ["file_viewed", "study_published", "study_created"]
+    assert history[2]["detail"] == "radiology"
     timeline = env.client.get("/api/v1/activity").json()
     assert any(e["action"] == "file_viewed" and e["actor"]["name"] == "Dr. Rao" for e in timeline)
 
