@@ -102,6 +102,18 @@ describe("describeEvent", () => {
       describeEvent(event({ action: "user_created", target: me, detail: "patient" }), me),
     ).toBe("Setup created your patient account");
   });
+
+  it("tells a scan from a lab test", () => {
+    const created = (detail: string | null) =>
+      describeEvent(event({ action: "study_created", actor: rao, target: me, detail }), me);
+    expect(created("radiology")).toBe(
+      "Dr. Ananya Rao acquired a scan for you; the AI pre-read ran",
+    );
+    expect(created(null)).toBe("Dr. Ananya Rao acquired a scan for you; the AI pre-read ran");
+    expect(created("laboratory")).toBe(
+      "Dr. Ananya Rao entered lab results for you; each value was checked against its reference interval",
+    );
+  });
 });
 
 describe("clinical", () => {

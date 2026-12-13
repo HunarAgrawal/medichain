@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- A lab test's record history and the audit log now say the results were entered, instead of
+  saying a scan was acquired and pre-read by the AI.
+
 ## [0.4.0] - 2026-11-24
 
 The hospital edition: a demo-ready product for hospitals, imaging centres, diagnostic labs and

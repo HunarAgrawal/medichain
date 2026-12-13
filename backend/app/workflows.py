@@ -408,7 +408,15 @@ async def create_study(
         study.heatmap = seal(key, _png(inference.heatmap), kind="heatmap", subject=study.id)
     db.add(study)
     await db.flush()  # the audit row references the study, so it must exist first
-    audit.record(db, Action.STUDY_CREATED, actor=actor, study_id=study.id, target=patient, at=when)
+    audit.record(
+        db,
+        Action.STUDY_CREATED,
+        actor=actor,
+        study_id=study.id,
+        target=patient,
+        detail=Discipline.RADIOLOGY,
+        at=when,
+    )
     await db.commit()
     return study
 
@@ -468,7 +476,15 @@ async def create_lab_study(
     study.draft_scan = seal(key, source, kind="scan", subject=study.id)
     db.add(study)
     await db.flush()
-    audit.record(db, Action.STUDY_CREATED, actor=actor, study_id=study.id, target=patient, at=when)
+    audit.record(
+        db,
+        Action.STUDY_CREATED,
+        actor=actor,
+        study_id=study.id,
+        target=patient,
+        detail=Discipline.LABORATORY,
+        at=when,
+    )
     await db.commit()
     return study
 

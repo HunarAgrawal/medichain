@@ -39,7 +39,9 @@ export function describeEvent(event: AuditEvent, me: User): string {
     case "portal_enabled":
       return `${actor} gave ${target} access to the patient portal`;
     case "study_created":
-      return `${actor} acquired a scan for ${target}; the AI pre-read ran`;
+      return event.detail === "laboratory"
+        ? `${actor} entered lab results for ${target}; each value was checked against its reference interval`
+        : `${actor} acquired a scan for ${target}; the AI pre-read ran`;
     case "study_discarded":
       return `${actor} discarded an unreported study for ${target}`;
     case "study_published":

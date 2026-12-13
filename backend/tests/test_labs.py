@@ -159,6 +159,9 @@ def test_a_signed_lab_report_is_anchored_and_reaches_the_patient(env: Env) -> No
     env.login(patient)
     mine = env.client.get(f"/api/v1/studies/{lab['id']}").json()
     assert mine["access"] == "full" and mine["results"][0]["flag"] == "LL"
+    history = env.client.get(f"/api/v1/studies/{lab['id']}/activity").json()
+    created = next(e for e in history if e["action"] == "study_created")
+    assert created["detail"] == "laboratory"  # the history says results were entered, not a scan
     pdf = env.client.get(f"/api/v1/studies/{lab['id']}/files/report")
     assert pdf.status_code == 200 and pdf.content.startswith(b"%PDF")
 
